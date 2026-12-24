@@ -8,6 +8,7 @@
       "title": "Card Games Library",
       "tagline": "A collection of multiplayer card games. Grab a seat and deal in.",
       "tag": "Card",
+      "category": "Different Device Multiplayer",
       "players": "Multiplayer",
       "playerCount": "2-5 players",
       "minutes": "5-10 mins",
@@ -18,11 +19,34 @@
       "title": "Pictionary",
       "tagline": "Sketch it, guess it, win it. Split into teams and let the doodles fly.",
       "tag": "Party",
+      "category": "One Device",
       "players": "Local Multiplayer",
       "playerCount": "2-5 teams",
       "minutes": "10-20 mins",
       "href": "/pictionary",
       "color": "#1e3a8a"
+    },
+    {
+      "title": "Pirate Game",
+      "tagline": "Set sail for adventure in this pirate-themed game.",
+      "tag": "Adventure",
+      "category": "Different Device Multiplayer",
+      "players": "Multiplayer",
+      "playerCount": "2-5 players",
+      "minutes": "10-15 mins",
+      "href": "https://games.coffeecoders.cc/pirate-game",
+      "color": "#0f766e"
+    },
+    {
+      "title": "Text Escape Room",
+      "tagline": "Solve clues and puzzles to find your way out.",
+      "tag": "Puzzle",
+      "category": "Daily",
+      "players": "Single Player",
+      "playerCount": "1 player",
+      "minutes": "10-15 mins",
+      "href": "https://games.coffeecoders.cc/text-escape-room",
+      "color": "#7c3aed"
     }
   ]
 }

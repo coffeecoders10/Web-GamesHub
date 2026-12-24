@@ -184,6 +184,15 @@ main {
   left: 12px;
 }
 
+.category-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-width: calc(100% - 24px);
+  white-space: normal;
+  text-align: right;
+}
+
 .card-body {
   display: flex;
   flex-direction: column;

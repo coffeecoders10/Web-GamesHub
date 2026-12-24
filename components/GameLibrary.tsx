@@ -8,19 +8,22 @@ import { comingSoon, type Game } from "@/lib/games";
 
 export function GameLibrary({ games }: { games: Game[] }) {
   const [query, setQuery] = useState("");
-  const [genre, setGenre] = useState("All");
+  const [category, setCategory] = useState("All");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const genres = useMemo(() => ["All", ...Array.from(new Set(games.map((g) => g.tag)))], [games]);
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(games.map((game) => game.category)))],
+    [games],
+  );
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return games.filter(
       (g) =>
-        (genre === "All" || g.tag === genre) &&
-        (!q || `${g.title} ${g.tagline} ${g.tag}`.toLowerCase().includes(q)),
+        (category === "All" || g.category === category) &&
+        (!q || `${g.title} ${g.tagline} ${g.tag} ${g.category}`.toLowerCase().includes(q)),
     );
-  }, [games, query, genre]);
+  }, [games, query, category]);
 
   // Press "/" anywhere to jump to search.
   useEffect(() => {
@@ -37,7 +40,7 @@ export function GameLibrary({ games }: { games: Game[] }) {
 
   const reset = () => {
     setQuery("");
-    setGenre("All");
+    setCategory("All");
     inputRef.current?.focus();
   };
 
@@ -71,12 +74,12 @@ export function GameLibrary({ games }: { games: Game[] }) {
 
         <SegmentedControl.Root
           size="2"
-          value={genre}
-          onValueChange={setGenre}
-          aria-label="Filter by type"
+          value={category}
+          onValueChange={setCategory}
+          aria-label="Filter by category"
           className="genres"
         >
-          {genres.map((g) => (
+          {categories.map((g) => (
             <SegmentedControl.Item key={g} value={g}>
               {g}
             </SegmentedControl.Item>
@@ -98,7 +101,7 @@ export function GameLibrary({ games }: { games: Game[] }) {
         </ul>
       ) : null}
 
-      {results.length > 0 && genre === "All" && !query.trim() ? (
+      {results.length > 0 && category === "All" && !query.trim() ? (
         <div className="soon">
           <Text as="p" size="4" weight="medium">
             {comingSoon.title}
@@ -112,7 +115,7 @@ export function GameLibrary({ games }: { games: Game[] }) {
       {results.length === 0 ? (
         <div className="empty">
           <Text as="p" size="4" weight="medium">
-            No games match &ldquo;{query.trim() || genre}&rdquo;
+            No games match &ldquo;{query.trim() || category}&rdquo;
           </Text>
           <Text as="p" size="2" color="gray">
             Try a different word, or show the whole library.

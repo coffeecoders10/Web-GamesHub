@@ -14,6 +14,9 @@ export function GameCard({ game }: { game: Game }) {
         <Badge className="cover-badge" color="gray" variant="solid" highContrast radius="full">
           {game.tag}
         </Badge>
+        <Badge className="category-badge" color="gray" variant="solid" highContrast radius="full">
+          {game.category}
+        </Badge>
       </div>
 
       <div className="card-body">

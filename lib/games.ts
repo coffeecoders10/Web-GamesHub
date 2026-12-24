@@ -4,8 +4,10 @@ import data from "@/data/games.json";
 type GameEntry = {
   title: string;
   tagline: string;
-  /** Badge on the cover; also drives the filter bar. */
+  /** Genre-style badge shown on the cover. */
   tag: string;
+  /** Catalogue grouping used by the filter bar. */
+  category: string;
   players?: string;
   /** How many players (or teams) are needed, e.g. "2-5 players". */
   playerCount?: string;
